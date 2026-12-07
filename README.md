@@ -108,6 +108,9 @@ The test errors are those of all 102 test samples; two test airfoils are near
 copies of training airfoils, and without their 7 samples the errors are 3–5%
 higher ([step 7](docs/07-dataset.md)).
 
+A paper on this work is in preparation. Until it appears, please cite the code
+and the dataset (see [Reference](#reference)).
+
 ---
 
 ## Quick start
