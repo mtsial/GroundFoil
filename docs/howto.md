@@ -535,6 +535,10 @@ The samples, the final models (with the drag network since version 1.1), the
 NACA 4412 sweep, the ride-height sweeps of step 18 and the map of the peaks are
 on Zenodo, https://doi.org/10.5281/zenodo.24424328 (this link always opens the
 latest version); its README describes every file.
+
+A paper on this work is in preparation. Until it appears, please cite the code
+and the dataset (see [Reference](../README.md#reference)).
+
 Download the files into the project folder, check them (in Git Bash; every
 line should say OK), and unzip them where the commands on this page expect
 them:
