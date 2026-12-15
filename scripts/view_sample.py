@@ -63,6 +63,7 @@ for i, ax in enumerate(axes.flat):
     field = a[i].T  # stored as [x][y]; transpose so x is horizontal
     if i != 2:
         field = np.ma.masked_where(mask.T, field)  # hide the airfoil interior
+        ax.set_facecolor("0.6")  # grey: white is also the colour of 0, as where the flow has separated
     # targets: centre the colour scale on zero so +/- regions are easy to compare
     if i >= 3:
         lim = np.abs(field).max()
