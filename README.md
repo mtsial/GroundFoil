@@ -1,7 +1,7 @@
 # GroundFoil: deep learning for inverted airfoils in ground effect
 
-[![Code DOI](https://zenodo.org/badge/1454795941.svg)](https://doi.org/10.5281/zenodo.24176980)
-[![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24424328.svg)](https://doi.org/10.5281/zenodo.24424328)
+[![Code DOI: 10.5281/zenodo.24176980](https://img.shields.io/badge/Code_DOI-10.5281%2Fzenodo.24176980-blue)](https://doi.org/10.5281/zenodo.24176980)
+[![Dataset DOI: 10.5281/zenodo.24424328](https://img.shields.io/badge/Dataset_DOI-10.5281%2Fzenodo.24424328-blue)](https://doi.org/10.5281/zenodo.24424328)
 
 **GroundFoil** predicts the flow and the forces around **inverted airfoils in
 ground effect** (F1 front wings) with neural networks trained on our own RANS
