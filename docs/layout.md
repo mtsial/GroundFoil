@@ -16,7 +16,7 @@ LICENSE                     Apache License 2.0
 docs/                       one page per step (01-reproduction.md to 19-classical-baselines.md), results.md (all results), layout.md (this page), howto.md, glossary.md, references.md
 Dockerfile                  OpenFOAM v2606 + gmsh + Python environment
 patches/openfoam-v2606.patch  fixes to the original code for OpenFOAM v2606
-scripts/view_sample.py      plots all six channels of a training sample
+scripts/view_sample.py      plots all six channels of a training sample (--unet: with the final U-Net's inputs)
 scripts/plot_learning_curve.py  plots training/validation loss
 scripts/run_seeds.ps1       trains + tests with several seeds, unattended
 scripts/summarize_seeds.py  mean ± std table over the seed runs

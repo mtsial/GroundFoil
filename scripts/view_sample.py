@@ -1,7 +1,11 @@
 """Plot one training sample (.npz) produced by dataGen.py or ground_effect/groundGen.py.
 
 Usage:
-    python3 scripts/view_sample.py <path/to/sample.npz> [output.png]
+    python3 scripts/view_sample.py [--unet] <path/to/sample.npz> [output.png]
+
+--unet draws the inputs as the final U-Net gets them: channel 1, which is always 0 in the ground-effect
+samples, replaced by the signed distance to the nearest surface (docs/13-distance-input.md). It needs scipy
+and the sample's airfoil file (wing_outline in ground_effect/unet_data.py).
 
 Each sample is a (6, 128, 128) array, indexed [channel][x][y]:
     0  freestream velocity X (input)   - constant everywhere outside the airfoil
@@ -28,8 +32,9 @@ NAMES = [
     ("Target: velocity Uy", "RdBu_r"),
 ]
 
-path = sys.argv[1]
-out = sys.argv[2] if len(sys.argv) > 2 else os.path.splitext(path)[0] + "_view.png"
+args = [arg for arg in sys.argv[1:] if arg != "--unet"]
+path = args[0]
+out = args[1] if len(args) > 1 else os.path.splitext(path)[0] + "_view.png"
 
 data = np.load(path)
 a = data["a"]
@@ -38,6 +43,13 @@ ground = "ground_y" in data.files  # sample from ground_effect/groundGen.py
 gy = float(data["ground_y"]) if ground else np.nan  # NaN in --free-air samples
 if ground and np.isfinite(gy):
     NAMES[2] = ("Input: mask (airfoil + ground)", "gray_r")
+if "--unet" in sys.argv:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ground_effect"))
+    import unet_data
+    a = np.array(a, dtype=float)
+    a[1] = unet_data.distance_field(*unet_data.wing_outline(data))
+    NAMES[0] = ("Input: speed of the oncoming air", "viridis")
+    NAMES[1] = ("Input: distance to a surface (chords)", "viridis")
 
 # The values belong to the grid points x = -0.5 + 2i/128, y = -1 + 2j/128 (dataGen.py and groundGen.py
 # sample there), so each pixel is centred on its point: half a cell (1/128) below and to the left of
