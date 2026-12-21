@@ -14,7 +14,9 @@ v2606, gmsh 4 and Docker on Windows.
   above a moving ground, at ride heights of 0.05–0.6 chords, angles of 0–10°
   and Reynolds numbers of one to five million, checked against
   high-resolution LES, wind-tunnel tests of an F1 wing (the downforce gained
-  near the ground within 4%) and finer meshes.
+  near the ground within 4%, the downforce itself 14–19% too high) and finer
+  meshes. The 12.3% of the runs that found no steady solution, mostly close
+  to the ground, are left out, so the models do not cover those conditions.
 - **Models compared:** a U-Net predicts the whole flow around 28 airfoils it
   has not seen with a 0.99% error; small networks predict the downforce
   within 1.2% and the drag within 1.6%, in under a millisecond; a network for
@@ -100,10 +102,10 @@ the pressure and the friction along the wing
 
 | | Result | Details |
 |---|---|---|
-| CFD checks | skin friction within 7–8% of high-resolution LES; the downforce gained near the ground within 4% of the wind tunnel (Tyrrell 026 F1 wing); numerical uncertainty of the downforce 0.04–3% | [Steps 3 and 4](docs/03-mesh-study.md) |
+| CFD checks | skin friction within 7–8% of high-resolution LES; the downforce gained near the ground within 4% of the wind tunnel (Tyrrell 026 F1 wing); the downforce itself 14–19% above the tunnel's, probably mostly because the simulated wing is 2D and the tunnel's had tips (not tested yet); numerical uncertainty of the downforce 0.04–3%, of the drag about 10% | [Steps 3 and 4](docs/03-mesh-study.md) |
 | Flow fields | the U-Net: 0.99% error on 28 unseen airfoils (Thuerey et al.'s error; the free-air model as it is: 24%) | [Step 16](docs/16-final-models.md) |
 | Downforce | a small network on the shape, ride height, angle and speed: 1.2% off OpenFOAM's force, against 4.0% for the U-Net's; 0.65 ms per prediction, against 318 s for a simulation | [Steps 14 and 16](docs/16-final-models.md) |
-| Drag | a small network of its own: 1.6%, against 7.5% for the drag added up along the surface | [Step 17](docs/17-drag-model.md) |
+| Drag | a small network of its own: 1.6% off OpenFOAM's drag, which itself carries about 10% numerical uncertainty; 7.5% for the drag added up along the surface | [Step 17](docs/17-drag-model.md) |
 | Pressure along the wing | downforce 1.2%, moment 2.2%, and where the flow separates | [Steps 15 and 16](docs/16-final-models.md) |
 | Little data | a Gaussian process is the most accurate with up to about 200 samples (7.4% with 97, the small network 12.4%), and says how sure it is | [Step 16](docs/16-final-models.md) |
 | Classical regressions | polynomial, random forest and support vector regression: 3.8–6.9% for the downforce and 5.4–8.7% for the drag | [Step 19](docs/19-classical-baselines.md) |

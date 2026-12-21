@@ -83,8 +83,9 @@ of the data's drag, about 10% ([step 3](03-mesh-study.md)). The surface
 model stays the model for the moment, for where the flow separates and for
 the pressure along the wing; the U-Net for the whole flow.
 
-The drag network came after the Zenodo record was published, so it is not
-in it; the commands above train it again in a few minutes.
+The drag network is on Zenodo since version 1.1 of the dataset
+(`groundfoil_drag_models.zip`, see [How to run it](howto.md#the-published-data-zenodo));
+the commands above train it again in a few minutes.
 
 ---
 
