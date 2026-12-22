@@ -203,7 +203,12 @@ separation at 0.80, the NACA 4412 at 0.79.
   failed (most of them below h/c 0.13), and for goe07k the network puts the
   peak where the simulations found no steady flow. The turbulence model
   separates the flow 0.05–0.12 chords too early ([step 4](04-wind-tunnel.md)),
-  which may put the peaks a little too far from the ground. Thick airfoils
+  which may put the peaks a little too far from the ground. That is against a
+  wing with free transition, whose downforce as a whole peaks at h/c 0.08; the
+  map is for wings whose air is turbulent from near the front. The turbulence
+  model matters too: for the Tyrrell 026, among the heights that Zerihan
+  lists, our model (Spalart–Allmaras) and the tunnel with trips both peak at
+  h/c 0.134, his k-ω simulations at 0.179. Thick airfoils
   with a blunt trailing edge at the lowest speed can have two steady
   solutions on the normal mesh, as goe775 had; how often this happens in the
   data was not checked.
