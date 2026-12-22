@@ -6,11 +6,13 @@ Usage (on Windows, with the project's Python):
     .venv\\Scripts\\python.exe ground_effect\\validation_zerihan.py
 
 Reference data, all for the single element wing at the reference incidence (quoted 1 deg),
-free transition, U = 30 m/s, Re = 0.43-0.46 million, moving ground:
+U = 30 m/s, Re = 0.43-0.46 million, moving ground:
   - Table 15 of the thesis: sectional downforce at the wing centre at eight heights.
     'Experiment' is the integral of the 45 surface pressure tappings at the wing centre
     (straight lines between them). Zerihan calls it an estimate for the trends, and
     expects it to be low because the tappings miss the suction spike near the leading edge.
+    The thesis doesn't say so, but the values fit the wing with trips at 10% chord, not the
+    one with free transition (finite_wing.py).
     'CFL3D S-A' is his own 2D RANS result (Spalart-Allmaras, fully turbulent, y+ about 1,
     moving ground, 25,000-30,600 cells; Table 14). The 'freestream' row of Table 15 is two
     different cases: the tests were made 3.36 chords above the moving ground (750 mm, the
@@ -19,7 +21,7 @@ free transition, U = 30 m/s, Re = 0.43-0.46 million, moving ground:
   - the tapping positions on the two surfaces (Table 5), used to integrate our pressures
     the same way as the experiment ('at tappings').
   - where the boundary layer separates on the suction surface, from oil flow
-    visualisation (Table 9 and the text of Chapters 4 and 6).
+    visualisation (Table 9 and the text of Chapters 4 and 6), with free transition.
 Our runs: three meshes per height (coarse, medium = the default, fine). The grid
 convergence index (GCI, Celik et al. 2008) of the fine mesh is the numerical uncertainty of
 our downforce. If data/validation_zerihan_raw/ exists (the first run, with the 87 table

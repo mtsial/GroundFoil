@@ -14,6 +14,9 @@ The papers and data used on these pages. How to cite this repository is in the
 Other references used in the extension:
 - P. R. Spalart and C. L. Rumsey, "Effective inflow conditions for turbulence
   models in aerodynamic calculations", *AIAA Journal* 45(10), 2007.
+- F. R. Menter, "Zonal two equation k-ω turbulence models for aerodynamic
+  flows", AIAA Paper 93-2906, 1993, https://doi.org/10.2514/6.1993-2906 (the
+  second turbulence model in Zerihan's simulations).
 - R. Vinuesa et al., "Turbulent boundary layers around wing sections up to
   Re_c = 1,000,000", *International Journal of Heat and Fluid Flow* 72, 2018,
   https://doi.org/10.1016/j.ijheatfluidflow.2018.04.017 (the high-resolution

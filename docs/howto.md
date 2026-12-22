@@ -72,6 +72,7 @@ bash mesh_study.sh       # mesh study, round 2
 bash verification.sh     # round 3: nuTilda scheme, grid convergence, domain (4 runs at a time)
 python3 sampling_test.py <work folder> <its sample .npz>   # check the row-by-row sampling on a finished run
 bash validation_zerihan.sh   # Tyrrell 026 wing vs the wind tunnel tests of Zerihan (2001): 33 runs, 4 at a time
+bash finite_wing.sh          # after it: the same wing at the lower incidence its centre feels in the tunnel, 10 runs
 ```
 
 The validation needs the wing coordinates, which are not in this repository.
@@ -80,7 +81,9 @@ Copy the 44 rows of Table 2 of Zerihan's thesis into
 `.venv\Scripts\python.exe ground_effect\make_tyrrell026.py` on Windows. It
 writes `data/airfoils/tyrrell026.dat` (smoothed, used by the runs) and
 `tyrrell026_raw.dat` (the table points as they are). After the runs,
-`ground_effect\validation_zerihan.py` makes the comparison.
+`ground_effect\validation_zerihan.py` makes the comparison, and
+`ground_effect\finite_wing.py` that of the finite-wing test (its incidences are
+in `results/finite_wing_estimate.csv`, made with `--estimate`).
 
 ## Airfoil smoothing (on Windows)
 
@@ -111,7 +114,7 @@ reports run on Windows):
 cd /work/ground_effect
 bash param_scan.sh     # 200 random runs, 4 at a time (4 hours), with the scan's settings
 bash clip_test.sh      # nuTilda clipping and continued runs: 20 runs (45 minutes); skips runs already done
-# the training set: 4 x 1000 runs, about 23 hours each (8 at a time is no faster here than 4)
+# the training set: 4 x 1000 runs, about 23 hours each
 JOBS=8 bash dataset.sh                                  # runs 1-1000: seeds 2000-2007, 8 at a time
 SEED=3000 bash dataset.sh                               # runs 1001-2000: seeds 3000-3003, 4 at a time
 SEED=4000 bash dataset.sh && SEED=5000 bash dataset.sh  # runs 2001-4000, one 1000 after the other

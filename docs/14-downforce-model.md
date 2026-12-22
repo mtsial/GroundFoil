@@ -18,9 +18,9 @@ What the U-Net adds is the flow itself.
 
 ---
 
-**Why.** Any reviewer will ask whether the U-Net is the best way to get the
-downforce. A fair answer needs the same samples, the same measure, and a
-comparison model tuned with care.
+**Why.** The U-Net predicts the whole flow to get one number. Is that the best
+way to get the downforce? A fair answer needs the same samples, the same
+measure, and a comparison model tuned with care.
 
 **The model** (`baseline_cl.py`). A small fully connected network (MLP). It
 gets 68 numbers for each sample:

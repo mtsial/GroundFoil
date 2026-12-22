@@ -18,14 +18,23 @@ pressure tappings). It grows with the load, so it is given per unit of downforce
 
 Its limit: the real wing keeps its angle to the ground and the air is turned, while the 2D section is
 turned itself, which also changes the gap under its rear part. Far from the ground this makes no
-difference; close to it, where the flow separates, the correction is only approximate.
+difference; close to it, where the flow separates, the correction is only approximate. There the
+simulated section hardly answers to the incidence (about 5 per rad at h/c 0.090, the lattice's 18), so
+a second correction, added after the runs, gives the other end: our 2D downforce times the lattice's
+centre / 2D, the whole loss that a flow without separation would have.
+
+The tunnel's downforce is that of Table 15 (validation_zerihan.py). The thesis doesn't say whether it was
+measured with free or with tripped transition, but it fits the tripped wing: 1.39 at most, like the
+tripped wing on the balance (Fig. 21a), while with free transition the centre reaches 1.76 (Fig. 9b, read
+off the plot, about +-0.01).
 
 Nothing is fitted. The check is the wing's lift slope, which Zerihan measured with the balance at
 eight heights (his Fig. 18a, read off the plot, about +-0.05 per rad).
 
 --estimate writes results/finite_wing_estimate.csv, from which finite_wing.sh takes the incidence of
 each run: 3.45 deg - k x (our 2D downforce at 3.45 deg x centre / 2D of the lattice). The final
-comparison solves alpha = 3.45 deg - k x Cl(alpha), with Cl(alpha) the line through our two simulations.
+comparison solves alpha = 3.45 deg - k x Cl(alpha), with Cl(alpha) the line through our two simulations,
+and writes results/finite_wing.csv.
 """
 import argparse
 import csv
@@ -41,6 +50,7 @@ sys.path.insert(0, HERE)
 import groundGen  # noqa: E402
 
 ESTIMATE = os.path.join(HERE, "..", "results", "finite_wing_estimate.csv")
+RESULT = os.path.join(HERE, "..", "results", "finite_wing.csv")
 RUNS = os.path.join(HERE, "data", "finite_wing")
 ALPHA, H_ALPHA = 3.45, 2.45          # true incidence of the tests, and that at which the height is set
 CHORD = 223.4                        # mm
@@ -49,6 +59,7 @@ TUNNEL_W, TUNNEL_H = 2100 / CHORD, 1700 / CHORD
 TAPPINGS = 0.864                     # the central tappings: 2z/b from the tip, mean of 0.909 and 0.818
 HEIGHTS = [3.36, 0.671, 0.448, 0.313, 0.224, 0.179, 0.134, 0.112, 0.090, 0.067]
 SLOPE = {3.36: 4.57, 0.671: 5.55, 0.448: 6.35, 0.313: 7.22, 0.224: 8.53, 0.179: 9.5, 0.134: 10.95, 0.112: 11.5}
+FREE = {0.671: 0.90, 0.448: 1.02, 0.313: 1.18, 0.224: 1.39, 0.179: 1.54, 0.134: 1.69, 0.112: 1.73, 0.090: 1.76, 0.067: 1.76}
 FAR = 200.0                          # length of the straight wake, chords
 
 
@@ -203,7 +214,7 @@ def estimate():
 
 # ---------------------------------------------------------------- after the runs
 
-def solve(k, a1, c1, a2, c2, extra=None):
+def solve(k, a1, c1, a2, c2):
     """The incidence alpha = ALPHA - k Cl(alpha) with Cl on the line through (a1, c1) and (a2, c2)."""
     m = (c2 - c1) / (a2 - a1)
     return (ALPHA - k * (c1 - m * a1)) / (1 + k * m)
@@ -221,38 +232,44 @@ def compare():
         if z is None:
             print(f"h/c {h}: no run found in {os.path.normpath(RUNS)}")
             continue
-        if abs(float(z["alpha"]) - float(e["alpha_deg"])) > 0.006:
-            sys.exit(f"h/c {h}: the run is at {float(z['alpha']):.2f} deg, the estimate says {e['alpha_deg']}")
-        cp, cfs = vz.surfaces(z)
-        new = {"alpha": float(z["alpha"]), "force": -float(z["Cl"]), "taps": vz.downforce_from_pressures(cp, taps),
-               "sep": vz.separation(cfs), "ok": bool(z["converged"])}
+        a2 = float(z["alpha"])
+        if abs(a2 - float(e["alpha_deg"])) > 0.006:
+            sys.exit(f"h/c {h}: the run is at {a2:.2f} deg, the estimate says {e['alpha_deg']}")
         o = old[("fine", h)]
-        r = {"h": h, "old": o, "new": new, "tunnel": vz.EXPERIMENT.get(h, np.nan)}
-        for key in ("k_deg_per_cl", "k_without_endplates"):
-            a = solve(float(e[key]), ALPHA, o["force"], new["alpha"], new["force"])
-            r[key] = (a, o["taps"] + (new["taps"] - o["taps"]) * (a - ALPHA) / (new["alpha"] - ALPHA))
-        res.append(r)
+        cp, cfs = vz.surfaces(z)
+        new, force = vz.downforce_from_pressures(cp, taps), -float(z["Cl"])
+        a = solve(float(e["k_deg_per_cl"]), ALPHA, o["force"], a2, force)
+        res.append({"h": h, "alpha": a, "2d": o["taps"], "corrected": o["taps"] + (new - o["taps"]) * (a - ALPHA) / (a2 - ALPHA),
+                    "full loss": o["taps"] * float(e["centre_over_2d"]), "tripped": vz.EXPERIMENT.get(h, np.nan),
+                    "free": FREE.get(h, np.nan), "sep": o["sep"], "sep_run": vz.separation(cfs), "converged": bool(z["converged"])})
     if not res:
         sys.exit("run finite_wing.sh in the container first")
-    print("Downforce at the central tappings: ours in 2D at 3.45 deg, ours at the incidence that the centre of the")
-    print("finite wing feels (calculated beforehand; without endplates in brackets), and the tunnel's (Table 15).")
-    print(f"{'h/c':>6s}{'incidence':>10s}{'2D':>8s}{'corrected':>11s}{'':>9s}{'tunnel':>8s}{'2D off':>9s}{'corrected off':>15s}"
-          f"{'explained':>11s}{'separation: 2D':>16s}{'corrected run':>15s}  converged")
+    kinds = ("2d", "corrected", "full loss")
+    pct = lambda v: f"{100 * (v - 1):+.1f}%" if np.isfinite(v) else "-"
+    val = lambda v, d=3: f"{v:.{d}f}" if np.isfinite(v) else "-"
+    print("Downforce at the central tappings: ours in 2D at 3.45 deg; corrected: at the incidence that the centre of")
+    print("the finite wing feels (calculated beforehand); full loss: the 2D value times the lattice's centre / 2D. The")
+    print("tunnel's: Table 15 (tripped transition) and Fig. 9b (free). Separation: start on the suction side, x/c.")
+    print(f"{'h/c':>6s}{'incidence':>10s}{'2D':>8s}{'corrected':>11s}{'full loss':>11s}{'tripped':>9s}{'free':>7s}  | off the tripped: "
+          f"2D{'corrected':>11s}{'full loss':>11s}  | separation: 2D, corrected run | converged")
     for r in res:
-        a, c = r["k_deg_per_cl"]
-        t, o = r["tunnel"], r["old"]["taps"]
-        off = lambda v: f"{100 * (v / t - 1):+.1f}%" if np.isfinite(t) else "-"
-        share = f"{100 * (o - c) / (o - t):.0f}%" if np.isfinite(t) else "-"
-        num = lambda v: f"{v:.2f}" if np.isfinite(v) else "none"
-        print(f"{r['h']:6.3f}{a:10.2f}{o:8.3f}{c:11.3f}  ({r['k_without_endplates'][1]:.3f}){'' if not np.isfinite(t) else f'{t:.3f}':>8s}{off(o):>9s}{off(c):>15s}"
-              f"{share:>11s}{num(r['old']['sep']):>16s}{num(r['new']['sep']):>15s}  {'yes' if r['new']['ok'] else 'NO'}")
-    near = [r for r in res if np.isfinite(r["tunnel"]) and r["h"] < 1]
-    ref = next((r for r in near if r["h"] == 0.671), None)
-    if ref:
-        gain = lambda r, c, r0, c0: 100 * ((c / c0) / (r["tunnel"] / r0["tunnel"]) - 1)
-        print("downforce gained since h/c 0.671, against the tunnel's: " + ", ".join(
-            f"{r['h']:.3f}: 2D {gain(r, r['old']['taps'], ref, ref['old']['taps']):+.1f}%, corrected "
-            f"{gain(r, r['k_deg_per_cl'][1], ref, ref['k_deg_per_cl'][1]):+.1f}%" for r in near if r is not ref))
+        print(f"{r['h']:6.3f}{r['alpha']:10.2f}{r['2d']:8.3f}{r['corrected']:11.3f}{r['full loss']:11.3f}{val(r['tripped']):>9s}{val(r['free'], 2):>7s}  |"
+              + "".join(f"{pct(r[k] / r['tripped']):>{w}s}" for k, w in zip(kinds, (20, 11, 11)))
+              + f"  |{val(r['sep'], 2):>16s}{val(r['sep_run'], 2):>15s} | {'yes' if r['converged'] else 'NO'}")
+    base = next((r for r in res if r["h"] == 0.671), None)
+    if base:
+        print("\nDownforce gained since h/c 0.671, against the tunnel's gain:")
+        print(f"{'h/c':>6s}" + "".join(f"{'tripped: 2D' if k == '2d' else k:>13s}" for k in kinds) + "".join(f"{'free: 2D' if k == '2d' else k:>13s}" for k in kinds))
+        for r in res:
+            if r["h"] < base["h"] and np.isfinite(r["tripped"]):
+                print(f"{r['h']:6.3f}" + "".join(f"{pct((r[k] / base[k]) / (r[t] / base[t])):>13s}" for t in ("tripped", "free") for k in kinds))
+    with open(RESULT, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["h_over_c", "alpha_corrected_deg", "downforce_2d", "downforce_corrected", "downforce_full_loss", "tunnel_tripped",
+                    "tunnel_free", "separation_2d", "separation_corrected_run"])
+        w.writerows([f"{r['h']:.3f}", f"{r['alpha']:.2f}"] + [f"{r[k]:.3f}" for k in kinds]
+                    + [f"{v:.{d}f}" if np.isfinite(v) else "" for v, d in ((r["tripped"], 3), (r["free"], 2), (r["sep"], 3), (r["sep_run"], 3))] for r in res)
+    print(f"\nwritten: {os.path.normpath(RESULT)}")
 
 
 if __name__ == "__main__":

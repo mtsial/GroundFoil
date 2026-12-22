@@ -13,7 +13,7 @@ to the step where it was found.
 |---|---|---|
 | Reproduction, free air | 2.96% test error with the paper's training length (paper: 2.6%); the pressure error as in the paper's best model (14.9% against 14.8%), the velocity error close to it | [Step 1](01-reproduction.md) |
 | CFD against high-resolution LES | NACA 4412 in free air, with the settings of the dataset: skin friction within 7.6% (suction side) and 7.3% (pressure side) on average; surface pressure also close (mean \|ΔCp\| 0.009–0.014) | [Step 3](03-mesh-study.md) |
-| CFD against the wind tunnel | Tyrrell 026 F1 wing: the downforce gained near the ground within 4% | [Step 4](04-wind-tunnel.md) |
+| CFD against the wind tunnel | Tyrrell 026 F1 wing: our 2D downforce 14–19% too high; corrected for the tips of the tunnel's wing, within about 5% at ride heights from 0.18 to 0.67 chords; closer to the ground between the tunnel's results with tripped and with free transition, which differ by up to 28% | [Step 4](04-wind-tunnel.md#the-finite-wing-tested) |
 | Mesh study | numerical uncertainty of the downforce 0.04–3%, largest closest to the ground | [Steps 3 and 4](03-mesh-study.md) |
 | Airfoil shapes | 1,462 of the 1,497 UIUC files smoothed: pressure wiggles above 0.1 in 453 files before, in none after | [Step 5](05-airfoil-shapes.md) |
 | Where steady RANS converges | Cl becomes steady in 86% of the dataset's runs; close to the ground the flow separates, and part of the range has no steady solution | [Step 6](06-parameter-scan.md) |

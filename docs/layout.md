@@ -38,6 +38,8 @@ ground_effect/smooth_airfoils.py  smooths the airfoil files for the dataset (qui
 ground_effect/smoothing_test.py   tests the smoothing against stand-in airfoils whose shape is known exactly
 ground_effect/validation_zerihan.sh   runs the ground-effect validation (inside the container)
 ground_effect/validation_zerihan.py   compares those runs with Zerihan's experiments and CFD
+ground_effect/finite_wing.py          what the tips of the wind-tunnel wing cost: the estimate, and the comparison after the runs
+ground_effect/finite_wing.sh          runs the 2D wing at the estimated lower incidences (inside the container)
 ground_effect/param_scan.sh       parameter scan: 200 random runs drawn like the dataset (inside the container)
 ground_effect/param_scan_report.py  sorts the runs (steady, clipped, settling, oscillating, failed) by ride height, angle and speed
 ground_effect/clip_test.sh        what the nuTilda clipping changes, and whether settling runs converge (inside the container)

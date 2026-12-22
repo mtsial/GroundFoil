@@ -11,11 +11,9 @@ them). 4000 runs gave 3,436 samples on 1,286 different airfoils.
 
 ---
 
-**The dataset** is made by `dataset.sh`, 1000 runs at a time (about 23 hours),
-and a test set from the 30 test airfoils. Running 8 at a time instead of 4 does not
-help on this laptop (Ryzen 7 7730U, 8 cores): each run then takes twice as
-long (9.4 instead of 4.7 minutes for 1000 iterations, with the same mesh
-sizes), so the laptop finishes the same number of runs per hour.
+**The dataset** is made by `dataset.sh`, with a test set from the 30 test
+airfoils. Every simulation ran on one laptop (Ryzen 7 7730U, 8 cores), about 23
+hours per 1000 runs.
 
 Each new 1000 runs use new random seeds, so no case is repeated. Every run is
 listed in `samples.csv`. Runs whose Cl does not become steady go to

@@ -13,10 +13,11 @@ v2606, gmsh 4 and Docker on Windows.
 - **A validated dataset:** 6,988 steady RANS simulations of 1,444 airfoils
   above a moving ground, at ride heights of 0.05–0.6 chords, angles of 0–10°
   and Reynolds numbers of one to five million, checked against
-  high-resolution LES, wind-tunnel tests of an F1 wing (the downforce gained
-  near the ground within 4%, the downforce itself 14–19% too high) and finer
-  meshes. The 12.3% of the runs that found no steady solution, mostly close
-  to the ground, are left out, so the models do not cover those conditions.
+  high-resolution LES, finer meshes and wind-tunnel tests of an F1 wing
+  (within about 5% once corrected for the wing's tips, less certain closest
+  to the ground). The 12.3% of the runs that found no steady solution, mostly
+  close to the ground, are left out, so the models do not cover those
+  conditions.
 - **Models compared:** a U-Net predicts the whole flow around 28 airfoils it
   has not seen with a 0.99% error; small networks predict the downforce
   within 1.2% and the drag within 1.6%, in under a millisecond; a network for
@@ -44,7 +45,8 @@ The study in nineteen steps, each with its own page:
 3. **[Mesh study](docs/03-mesh-study.md):** a mesh on which the downforce is
    converged (GCI 0.04%), with skin friction within 7–8% of high-resolution LES.
 4. **[Wind-tunnel validation](docs/04-wind-tunnel.md):** the Tyrrell 026 F1
-   wing; the downforce gained near the ground within 4% of the tunnel's.
+   wing; within about 5% of the tunnel down to 0.18 chords from the ground,
+   once corrected for the tips of the tunnel's wing.
 5. **[Airfoil shapes](docs/05-airfoil-shapes.md):** all airfoil files
    smoothed (1,462 used).
 6. **[Parameter scan](docs/06-parameter-scan.md):** where steady RANS
@@ -102,7 +104,7 @@ the pressure and the friction along the wing
 
 | | Result | Details |
 |---|---|---|
-| CFD checks | skin friction within 7–8% of high-resolution LES; the downforce gained near the ground within 4% of the wind tunnel (Tyrrell 026 F1 wing); the downforce itself 14–19% above the tunnel's, probably mostly because the simulated wing is 2D and the tunnel's had tips (not tested yet); numerical uncertainty of the downforce 0.04–3%, of the drag about 10% | [Steps 3 and 4](docs/03-mesh-study.md) |
+| CFD checks | skin friction within 7–8% of high-resolution LES; against the wind tunnel (Tyrrell 026 F1 wing), 14–19% too much downforce in 2D, within about 5% once corrected for the wing's tips; less certain below 0.18 chords; numerical uncertainty of the downforce 0.04–3%, of the drag about 10% | [Steps 3 and 4](docs/03-mesh-study.md) |
 | Flow fields | the U-Net: 0.99% error on 28 unseen airfoils (Thuerey et al.'s error; the free-air model as it is: 24%) | [Step 16](docs/16-final-models.md) |
 | Downforce | a small network on the shape, ride height, angle and speed: 1.2% off OpenFOAM's force, against 4.0% for the U-Net's; 0.65 ms per prediction, against 318 s for a simulation | [Steps 14 and 16](docs/16-final-models.md) |
 | Drag | a small network of its own: 1.6% off OpenFOAM's drag, which itself carries about 10% numerical uncertainty; 7.5% for the drag added up along the surface | [Step 17](docs/17-drag-model.md) |
