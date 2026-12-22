@@ -13,7 +13,7 @@ are in [How to run it](howto.md).
 README.md                   the front page: summary, the steps, main results, quick start
 CITATION.cff                how to cite this repository (GitHub's "Cite this repository" button)
 LICENSE                     Apache License 2.0
-docs/                       one page per step (01-reproduction.md to 19-classical-baselines.md), results.md (all results), layout.md (this page), howto.md, glossary.md, references.md
+docs/                       one page per step (01-reproduction.md to 20-pretrained-models.md), results.md (all results), layout.md (this page), howto.md, glossary.md, references.md
 Dockerfile                  OpenFOAM v2606 + gmsh + Python environment
 patches/openfoam-v2606.patch  fixes to the original code for OpenFOAM v2606
 scripts/view_sample.py      plots all six channels of a training sample (--unet: with the final U-Net's inputs)
@@ -66,6 +66,7 @@ ground_effect/cl_learning_curve.py  downforce error against the amount of data: 
 ground_effect/gp_sweep.py         the Gaussian process fitted on all the training samples, on the ride-height sweeps, with its standard deviation
 ground_effect/drag_report.py      the drag network against the drag added up from the surface model, sample by sample (step 17)
 ground_effect/classical_baselines.py  classical regressions for the forces (polynomial, random forest, support vector), and every model scored alike (step 19)
+ground_effect/foundation_baselines.py  two pre-trained networks for tables, TabPFN and TabICL, on the forces (step 20)
 ground_effect/surface_data.py     the pressure and friction along the wing at fixed points, on the mesh's own faces; Cl, Cd, Cm from them
 ground_effect/surface_model.py    a small network for the pressure and the friction along the wing (step 15)
 ground_effect/surface_report.py   pressure and friction along the wing: CFD against the surface model

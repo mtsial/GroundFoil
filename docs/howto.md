@@ -24,6 +24,7 @@ dataset, and the training on Kaggle.
 - [The Gaussian process on the sweeps](#the-gaussian-process-on-the-sweeps)
 - [Where the downforce peaks](#where-the-downforce-peaks)
 - [Classical regressions](#classical-regressions)
+- [Pre-trained models](#pre-trained-models)
 - [The published data (Zenodo)](#the-published-data-zenodo)
 - [Predictions for any wing, and pictures of the flow](#predictions-for-any-wing-and-pictures-of-the-flow)
 - [Notes](#notes)
@@ -530,6 +531,20 @@ interruption the same command goes on where it stopped:
 ```powershell
 cd ground_effect
 ..\.venv\Scripts\python.exe classical_baselines.py --data data\dataset\train --files data\unet\final\train_files.txt --test data\dataset\test --final data\unet\final --out data\unet\final\classical --csv ..\results\classical_baselines.csv --learning-curve-csv ..\results\classical_learning_curve.csv
+```
+
+## Pre-trained models
+
+The comparison of [step 20](20-pretrained-models.md), on Windows, with the
+same files as for the classical regressions. The first line installs the two
+packages; the models' weights (44 and 114 MB) download on first use. On a
+laptop without a graphics card TabICL takes about half an hour and TabPFN
+about 3 hours, with 4 GB of free memory. Finished predictions are kept, so the
+same command goes on where it stopped:
+```powershell
+.venv\Scripts\python.exe -m pip install tabpfn==10.5.0 tabicl==2.2.1
+cd ground_effect
+..\.venv\Scripts\python.exe foundation_baselines.py --data data\dataset\train --files data\unet\final\train_files.txt --test data\dataset\test --final data\unet\final --out data\unet\final\foundation --csv ..\results\foundation_baselines.csv --learning-curve-csv ..\results\foundation_learning_curve.csv
 ```
 
 ## The published data (Zenodo)

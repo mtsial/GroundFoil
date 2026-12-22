@@ -1,0 +1,7 @@
+model,label,coefficient,seeds,test_rel_error,test_mae,test_rmse,test_r2,test_median_rel_error,test_largest_error,val_rel_error,network_closer_samples,n_samples,wilcoxon_p_samples,network_closer_airfoils,n_airfoils,wilcoxon_p_airfoils,settings
+network,Downforce network,Cl,2,0.0124167,0.0158746,0.0338009,0.994229,0.006123,0.217659,0.0101299,,,,,,,
+tabicl,TabICL v2,Cl,2,0.017961,0.0229629,0.0562069,0.984064,0.00877446,0.480594,0.0142918,60,102,0.00926514,19,28,0.0178869,"{""prediction"": ""mean""}"
+tabpfn,TabPFN v2,Cl,2,0.0199686,0.0255296,0.0556555,0.984374,0.0106237,0.472733,0.0173436,70,102,7.29662e-06,20,28,0.00106452,"{""prediction"": ""median""}"
+network,Drag network,Cd,2,0.0159803,0.00063904,0.00146164,0.997492,0.00864853,0.00904757,0.0133336,,,,,,,
+tabpfn,TabPFN v2,Cd,2,0.0214097,0.000856158,0.00181951,0.996117,0.0150279,0.0148806,0.0205137,63,102,0.0027353,18,28,0.0698127,"{""prediction"": ""median""}"
+tabicl,TabICL v2,Cd,2,0.0224851,0.000899163,0.00243585,0.993041,0.0102538,0.0181806,0.017102,55,102,0.157444,16,28,0.305226,"{""prediction"": ""mean""}"

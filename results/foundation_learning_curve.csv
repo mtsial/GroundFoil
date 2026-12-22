@@ -1,0 +1,15 @@
+model,label,n_train,seeds,prediction,test_rel_error
+tabpfn,TabPFN v2,97,2,mean,0.0750162
+tabpfn,TabPFN v2,193,2,mean,0.0611212
+tabpfn,TabPFN v2,386,2,median,0.0455115
+tabpfn,TabPFN v2,772,2,median,0.0355869
+tabpfn,TabPFN v2,1544,2,median,0.0282023
+tabpfn,TabPFN v2,3088,2,median,0.0241011
+tabpfn,TabPFN v2,6177,2,median,0.0199686
+tabicl,TabICL v2,97,2,median,0.0846212
+tabicl,TabICL v2,193,2,median,0.0527572
+tabicl,TabICL v2,386,2,median,0.0358036
+tabicl,TabICL v2,772,2,mean,0.0278691
+tabicl,TabICL v2,1544,2,mean,0.0220477
+tabicl,TabICL v2,3088,2,mean,0.0205447
+tabicl,TabICL v2,6177,2,mean,0.017961

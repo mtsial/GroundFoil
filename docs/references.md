@@ -75,6 +75,13 @@ Other references used in the extension:
   effect for motorsport applications", *SAE International Journal of Aerospace* 19(1),
   47–72, 2026, doi:10.4271/01-19-01-0004 (how the camber and the thickness of NACA
   four-digit airfoils change their downforce near the ground; step 18).
+- N. Hollmann et al., "Accurate predictions on small data with a tabular
+  foundation model", *Nature* 637, 319–326, 2025,
+  doi:10.1038/s41586-024-08328-6 (TabPFN v2; step 20).
+- J. Qu, D. Holzmüller, G. Varoquaux and M. Le Morvan, "TabICLv2: A better,
+  faster, scalable, and open tabular foundation model", *Proceedings of the
+  43rd International Conference on Machine Learning*, PMLR 306, 2026,
+  arXiv:2602.11139 (step 20).
 
 Airfoil coordinates come from the UIUC Airfoil Coordinates Database
 (https://m-selig.ae.illinois.edu/ads/coord_database.html).
