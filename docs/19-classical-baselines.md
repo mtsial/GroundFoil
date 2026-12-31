@@ -1,6 +1,6 @@
 # 19. Classical regressions: are the networks needed?
 
-[README](../README.md) · ← [18. Where the downforce peaks](18-ride-height-map.md) · [20. Pre-trained models](20-pretrained-models.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [18. Where the downforce peaks](18-ride-height-map.md) · [20. Pre-trained models](20-pretrained-models.md) → · [All steps](steps.md)
 
 Would a classical regression predict the forces as well as the small
 networks of steps [14](14-downforce-model.md) and [17](17-drag-model.md)? We
@@ -148,4 +148,4 @@ Gaussian process needs its fit, `gp.json`, made as in
 
 ---
 
-[README](../README.md) · ← [18. Where the downforce peaks](18-ride-height-map.md) · [20. Pre-trained models](20-pretrained-models.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [18. Where the downforce peaks](18-ride-height-map.md) · [20. Pre-trained models](20-pretrained-models.md) → · [All steps](steps.md)

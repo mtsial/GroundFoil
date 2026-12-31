@@ -1,6 +1,6 @@
 # Glossary
 
-[README](../README.md) · [Workflow](../README.md#workflow)
+[README](../README.md) · [All steps](steps.md)
 
 Words used on these pages.
 

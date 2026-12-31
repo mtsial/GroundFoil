@@ -1,6 +1,6 @@
 # 20. Modern pre-trained models: do they beat the small networks?
 
-[README](../README.md) · ← [19. Classical regressions](19-classical-baselines.md) · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [19. Classical regressions](19-classical-baselines.md) · [All steps](steps.md)
 
 Not here. TabPFN v2 and TabICL v2 are large networks for tables of numbers,
 trained beforehand by their authors on synthetic tables. Used as published,
@@ -51,4 +51,4 @@ Built with PriorLabs-TabPFN
 
 ---
 
-[README](../README.md) · ← [19. Classical regressions](19-classical-baselines.md) · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [19. Classical regressions](19-classical-baselines.md) · [All steps](steps.md)

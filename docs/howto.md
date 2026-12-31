@@ -1,6 +1,6 @@
 # How to run it
 
-[README](../README.md) · [Workflow](../README.md#workflow)
+[README](../README.md) · [All steps](steps.md)
 
 Every command behind the results on these pages: the Docker image, the original
 free-air pipeline, the ground-effect runs and checks, the airfoil smoothing, the

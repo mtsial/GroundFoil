@@ -1,6 +1,6 @@
 # 13. The exact wing shape: the distance to the surface as an input
 
-[README](../README.md) · ← [12. The F1 wing](12-tyrrell026-sweep.md) · [14. The downforce alone](14-downforce-model.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [12. The F1 wing](12-tyrrell026-sweep.md) · [14. The downforce alone](14-downforce-model.md) → · [All steps](steps.md)
 
 Until now the U-Net saw the wing only as a mask: each cell of its 128 × 128
 grid is either wing or air, and a cell is 1/64 of the chord. We gave it the
@@ -221,4 +221,4 @@ flow fields.
 
 ---
 
-[README](../README.md) · ← [12. The F1 wing](12-tyrrell026-sweep.md) · [14. The downforce alone](14-downforce-model.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [12. The F1 wing](12-tyrrell026-sweep.md) · [14. The downforce alone](14-downforce-model.md) → · [All steps](steps.md)

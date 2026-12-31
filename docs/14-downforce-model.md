@@ -1,6 +1,6 @@
 # 14. The downforce alone: a model that skips the flow
 
-[README](../README.md) · ← [13. The exact wing shape](13-distance-input.md) · [15. The pressure along the wing](15-surface-model.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [13. The exact wing shape](13-distance-input.md) · [15. The pressure along the wing](15-surface-model.md) → · [All steps](steps.md)
 
 The U-Net gets the downforce by adding up its predicted pressure around the
 wing. Would a simpler model that predicts only the downforce do better? It
@@ -131,4 +131,4 @@ U-Net's flow.
 
 ---
 
-[README](../README.md) · ← [13. The exact wing shape](13-distance-input.md) · [15. The pressure along the wing](15-surface-model.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [13. The exact wing shape](13-distance-input.md) · [15. The pressure along the wing](15-surface-model.md) → · [All steps](steps.md)

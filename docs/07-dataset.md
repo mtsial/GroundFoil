@@ -1,6 +1,6 @@
 # 7. The dataset
 
-[README](../README.md) · ← [6. Parameter scan](06-parameter-scan.md) · [8. U-Net learning curve](08-unet-learning-curve.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [6. Parameter scan](06-parameter-scan.md) · [8. U-Net learning curve](08-unet-learning-curve.md) → · [All steps](steps.md)
 
 The training data: random airfoils at random angles of attack (0–10°), ride
 heights (h/c 0.05–0.6) and speeds (10–50 m/s), and a test set from 30
@@ -57,4 +57,4 @@ fx60177, fx61147, fx80080, kenmar, marsden and sd7043.
 
 ---
 
-[README](../README.md) · ← [6. Parameter scan](06-parameter-scan.md) · [8. U-Net learning curve](08-unet-learning-curve.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [6. Parameter scan](06-parameter-scan.md) · [8. U-Net learning curve](08-unet-learning-curve.md) → · [All steps](steps.md)

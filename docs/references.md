@@ -1,6 +1,6 @@
 # References
 
-[README](../README.md) · [Workflow](../README.md#workflow)
+[README](../README.md) · [All steps](steps.md)
 
 The papers and data used on these pages. How to cite this repository is in the
 [README](../README.md).

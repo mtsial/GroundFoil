@@ -1,6 +1,6 @@
 # 3. Mesh study
 
-[README](../README.md) · ← [2. Ground-effect setup and first checks](02-ground-effect-setup.md) · [4. Wind-tunnel validation](04-wind-tunnel.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [2. Ground-effect setup and first checks](02-ground-effect-setup.md) · [4. Wind-tunnel validation](04-wind-tunnel.md) → · [All steps](steps.md)
 
 Three rounds of mesh study. Round 1 compared the original mesh (that of
 Thuerey et al.) with a boundary-layer mesh, in a small and a large domain. Round 2 set the first cell
@@ -336,4 +336,4 @@ the dataset.
 
 ---
 
-[README](../README.md) · ← [2. Ground-effect setup and first checks](02-ground-effect-setup.md) · [4. Wind-tunnel validation](04-wind-tunnel.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [2. Ground-effect setup and first checks](02-ground-effect-setup.md) · [4. Wind-tunnel validation](04-wind-tunnel.md) → · [All steps](steps.md)

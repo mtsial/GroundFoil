@@ -1,6 +1,6 @@
 # 16. All the data: the final models
 
-[README](../README.md) · ← [15. The pressure along the wing](15-surface-model.md) · [17. The drag alone](17-drag-model.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [15. The pressure along the wing](15-surface-model.md) · [17. The drag alone](17-drag-model.md) → · [All steps](steps.md)
 
 With all eight batches of simulations done, the dataset has twice the
 samples of steps 10–15: 6,886 from 8,000 runs, on 1,416 airfoils. We
@@ -207,4 +207,4 @@ https://doi.org/10.5281/zenodo.24424328 ([how to use them](howto.md#the-publishe
 
 ---
 
-[README](../README.md) · ← [15. The pressure along the wing](15-surface-model.md) · [17. The drag alone](17-drag-model.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [15. The pressure along the wing](15-surface-model.md) · [17. The drag alone](17-drag-model.md) → · [All steps](steps.md)

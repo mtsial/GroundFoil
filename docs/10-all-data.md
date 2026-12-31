@@ -1,6 +1,6 @@
 # 10. All the data: the learning curve again
 
-[README](../README.md) · ← [9. Downforce](09-downforce.md) · [11. A new wing](11-naca4412-sweep.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [9. Downforce](09-downforce.md) · [11. A new wing](11-naca4412-sweep.md) → · [All steps](steps.md)
 
 We trained the U-Net again on 3–100% of all 3,096 training samples, now with
 the loss weighted next to the wing ([step 9](09-downforce.md)). With all of
@@ -94,4 +94,4 @@ with 789 samples. Test samples, mean of the 2 seeds (`loss_study.py`):
 
 ---
 
-[README](../README.md) · ← [9. Downforce](09-downforce.md) · [11. A new wing](11-naca4412-sweep.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [9. Downforce](09-downforce.md) · [11. A new wing](11-naca4412-sweep.md) → · [All steps](steps.md)

@@ -1,6 +1,6 @@
 # 4. Validation in ground effect: the Tyrrell 026 wing
 
-[README](../README.md) · ← [3. Mesh study](03-mesh-study.md) · [5. Airfoil shapes](05-airfoil-shapes.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [3. Mesh study](03-mesh-study.md) · [5. Airfoil shapes](05-airfoil-shapes.md) → · [All steps](steps.md)
 
 With the setup checked in free air, we compared it with the wind-tunnel tests of
 the Tyrrell 026 F1 front wing above a moving ground (Zerihan, 2001), at nine
@@ -362,4 +362,4 @@ off a plot, to about 0.01.*
 
 ---
 
-[README](../README.md) · ← [3. Mesh study](03-mesh-study.md) · [5. Airfoil shapes](05-airfoil-shapes.md) → · [Workflow](../README.md#workflow)
+[README](../README.md) · ← [3. Mesh study](03-mesh-study.md) · [5. Airfoil shapes](05-airfoil-shapes.md) → · [All steps](steps.md)

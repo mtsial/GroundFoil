@@ -1,6 +1,6 @@
 # All results
 
-[README](../README.md) · [Workflow](../README.md#workflow)
+[README](../README.md) · [All steps](steps.md)
 
 Every main result of the study, with the numbers behind it; each row links
 to the step where it was found.
@@ -14,7 +14,7 @@ to the step where it was found.
 | Reproduction, free air | 2.96% test error with the paper's training length (paper: 2.6%); the pressure error as in the paper's best model (14.9% against 14.8%), the velocity error close to it | [Step 1](01-reproduction.md) |
 | CFD against high-resolution LES | NACA 4412 in free air, with the settings of the dataset: skin friction within 7.6% (suction side) and 7.3% (pressure side) on average; surface pressure also close (mean \|ΔCp\| 0.009–0.014) | [Step 3](03-mesh-study.md) |
 | CFD against the wind tunnel | Tyrrell 026 F1 wing: our 2D downforce 14–19% too high; corrected for the tips of the tunnel's wing, within about 5% at ride heights from 0.18 to 0.67 chords; closer to the ground between the tunnel's results with tripped and with free transition, which differ by up to 28% | [Step 4](04-wind-tunnel.md#the-finite-wing-tested) |
-| Mesh study | numerical uncertainty of the downforce 0.04–3%, largest closest to the ground | [Steps 3 and 4](03-mesh-study.md) |
+| Mesh study | numerical uncertainty of the downforce 0.04–3%, largest closest to the ground; of the drag about 10% | [Steps 3 and 4](03-mesh-study.md) |
 | Airfoil shapes | 1,462 of the 1,497 UIUC files smoothed: pressure wiggles above 0.1 in 453 files before, in none after | [Step 5](05-airfoil-shapes.md) |
 | Where steady RANS converges | Cl becomes steady in 86% of the dataset's runs; close to the ground the flow separates, and part of the range has no steady solution | [Step 6](06-parameter-scan.md) |
 | U-Net in ground effect | 0.8% error on 28 unseen airfoils with all 6,177 training samples and the distance input (0.9% with 3,096 samples, 1.4% without the distance input; the free-air model as it is: 20%), with the output set to zero inside the wing; with Thuerey et al.'s error over all cells, 0.99% (free-air model: 24%) | [Steps 8, 10, 13 and 16](16-final-models.md) |
@@ -42,4 +42,4 @@ their 7 samples the errors are 3–5% higher (0.8% stays 0.8%, 3.3% becomes
 
 ---
 
-[README](../README.md) · [Workflow](../README.md#workflow)
+[README](../README.md) · [All steps](steps.md)

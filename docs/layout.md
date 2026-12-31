@@ -1,6 +1,6 @@
 # Files
 
-[README](../README.md) · [Workflow](../README.md#workflow)
+[README](../README.md) · [All steps](steps.md)
 
 Every file of the repository and what it does. The commands that use them
 are in [How to run it](howto.md).
@@ -10,10 +10,10 @@ are in [How to run it](howto.md).
 ---
 
 ```
-README.md                   the front page: summary, the steps, main results, quick start
+README.md                   the front page
 CITATION.cff                how to cite this repository (GitHub's "Cite this repository" button)
 LICENSE                     Apache License 2.0
-docs/                       one page per step (01-reproduction.md to 20-pretrained-models.md), results.md (all results), layout.md (this page), howto.md, glossary.md, references.md
+docs/                       steps.md (the list of steps), one page per step (01-reproduction.md to 20-pretrained-models.md), results.md (all results), layout.md (this page), howto.md, glossary.md, references.md
 Dockerfile                  OpenFOAM v2606 + gmsh + Python environment
 requirements.txt            Python packages
 patches/openfoam-v2606.patch  fixes to the original code for OpenFOAM v2606
@@ -80,4 +80,4 @@ Deep-Flow-Prediction/       the original code, which you clone here (see the REA
 
 ---
 
-[README](../README.md) · [Workflow](../README.md#workflow)
+[README](../README.md) · [All steps](steps.md)
