@@ -324,7 +324,8 @@ off a plot, to about 0.01.*
   and 28% more at 0.090. From h/c 0.224 down, we lie between the two.
 - **The turbulence model matters close to the ground.** Zerihan also ran
   Menter's k-ω model. It gave 2% less downforce than Spalart–Allmaras at h/c
-  0.671 and 16% less at 0.090.
+  0.671 and 16% less at 0.090. Mahon and Zhang (2005) tried six
+  models on this wing. The best one, k-ω SST, gave 3–7% less downforce than ours.
 - **Not explained:** in the middle of the tunnel (h/c 3.36), the corrected
   downforce is 9% too low.
 

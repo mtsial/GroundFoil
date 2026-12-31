@@ -1,0 +1,12 @@
+# Python packages for everything that runs outside the container (training, evaluation, figures, tables).
+# The versions are those the results were made with (Python 3.14); newer ones should work too.
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+torch==2.15.0
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# only for step 20, the pre-trained models (docs/20-pretrained-models.md):
+# tabpfn==10.5.0
+# tabicl==2.2.1

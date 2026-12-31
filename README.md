@@ -119,6 +119,7 @@ the pressure and the friction along the wing
 | Where the downforce peaks | the peak's ride height rises with the angle (median h/c 0.107, 0.146 and 0.204 at 2°, 5° and 8°), the camber and the thickness; within 1.4% of 264 new simulations | [Step 18](docs/18-ride-height-map.md) |
 
 All the results, with the numbers behind them: [All results](docs/results.md).
+You can check the main ones yourself in half a minute ([how](docs/howto.md#the-papers-numbers-figures-and-tables)).
 The test errors are those of all 102 test samples; two test airfoils are near
 copies of training airfoils, and without their 7 samples the errors are 3–5%
 higher ([step 7](docs/07-dataset.md)).
@@ -158,6 +159,7 @@ scripts/               helpers of the free-air reproduction
 patches/               fixes to the original code for OpenFOAM v2606
 results/               figures and tables of the results
 Dockerfile             OpenFOAM v2606 + gmsh + Python
+requirements.txt       Python packages
 Deep-Flow-Prediction/  the original code, which you clone here (see Quick start); not part of this repo
 ```
 

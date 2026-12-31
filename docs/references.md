@@ -36,6 +36,13 @@ Other references used in the extension:
   Effect*, PhD thesis, University of Southampton, 2001 (the Tyrrell 026 wing
   coordinates, test conditions, sectional downforce, oil flow and 2D RANS
   results used for the ground-effect validation).
+- S. Mahon and X. Zhang, "Computational analysis of pressure and wake
+  characteristics of an aerofoil in ground effect", *Journal of Fluids
+  Engineering* 127(2), 290–298, 2005, https://doi.org/10.1115/1.1891152 (the
+  same wing, six turbulence models).
+- D. B. Spalding, "A single formula for the 'law of the wall'", *Journal of
+  Applied Mechanics* 28(3), 455–458, 1961, https://doi.org/10.1115/1.3641728
+  (the wall function).
 - C. H. Reinsch, "Smoothing by spline functions", *Numerische Mathematik*
   10, 1967 (how much a smoothing spline may depart from the data points;
   used for the Tyrrell 026 coordinates and the dataset airfoils).

@@ -91,7 +91,8 @@ The NACA 4412 (5°, 30 m/s) peaks at 0.158 in both, the Tyrrell 026 (3.45°,
 ## One irregular sweep: goe775 at 10 m/s
 
 One sweep, goe775 at 5° and 10 m/s (Re = 1 million), jumped up and down by
-about 15% from one ride height to the next, although every run converged.
+about 15% from one ride height to the next, although 11 of the 12 runs
+converged.
 Ten more runs (`sweep_goe775_check.sh`): five on the fine mesh of the mesh
 study ([step 3](03-mesh-study.md), cells √2 times smaller) at the ride
 heights of the jumps, and five on the normal mesh at ride heights in between
@@ -208,7 +209,8 @@ separation at 0.80, the NACA 4412 at 0.79.
   map is for wings whose air is turbulent from near the front. The turbulence
   model matters too: for the Tyrrell 026, among the heights that Zerihan
   lists, our model (Spalart–Allmaras) and the tunnel with trips both peak at
-  h/c 0.134, his k-ω simulations at 0.179. Thick airfoils
+  h/c 0.134, his k-ω simulations at 0.179. On a finer mesh, a similar model
+  peaks at 0.112, close to ours (Mahon and Zhang, 2005). Thick airfoils
   with a blunt trailing edge at the lowest speed can have two steady
   solutions on the normal mesh, as goe775 had; how often this happens in the
   data was not checked.

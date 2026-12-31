@@ -33,9 +33,10 @@ but with the airfoil upside down above a moving ground. The code is in
 | Airfoil turned upside down | It makes downforce, like a front wing |
 | Angle of attack set by rotating the airfoil (positive = trailing edge up), with the air flowing parallel to the ground | With a ground, the incoming air must flow parallel to it |
 | Ground placed a distance *h* (the ride height) below the airfoil's lowest point | The new design parameter |
-| Ground moves at the air speed | Seen from the car, the road moves backwards at the same speed as the air, so the ground has no boundary layer |
+| Ground moves at the air speed | Seen from the car, the road moves backwards at the same speed as the air, so the oncoming air forms no boundary layer on it |
 | Finer mesh in the gap (gmsh Box field, about 10 cells across it) | The strongest flow is in the gap |
 | Thin cell layers along the wing (first cell at y+ ≈ 1) and a 20-chord domain | Chosen by the [mesh study](03-mesh-study.md): surface pressure and skin friction match the LES, and in ground effect the result no longer depends on the domain size |
+| Spalding's wall function; second-order schemes | The ground has no thin cells, so it needs a wall function; at the wing it changes almost nothing |
 | Airfoil files smoothed before meshing (200 points per surface; see [Airfoil shapes](05-airfoil-shapes.md)) | gmsh's spline through the original points puts kinks into the surface, which show up as spikes in the pressure |
 | Same 6 × 128 × 128 sample format, with the ground in the mask channel | The same U-Net code can train on it |
 | Cl, Cd, residuals, Cl history and surface pressure / wall shear stress stored with every sample | Physics checks and data quality control |

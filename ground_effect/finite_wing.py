@@ -267,7 +267,7 @@ def compare():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["h_over_c", "alpha_corrected_deg", "downforce_2d", "downforce_corrected", "downforce_full_loss", "tunnel_tripped",
                     "tunnel_free", "separation_2d", "separation_corrected_run"])
-        w.writerows([f"{r['h']:.3f}", f"{r['alpha']:.2f}"] + [f"{r[k]:.3f}" for k in kinds]
+        w.writerows([f"{r['h']:.3f}", f"{r['alpha']:.2f}"] + [f"{r[k]:.5f}" for k in kinds]
                     + [f"{v:.{d}f}" if np.isfinite(v) else "" for v, d in ((r["tripped"], 3), (r["free"], 2), (r["sep"], 3), (r["sep_run"], 3))] for r in res)
     print(f"\nwritten: {os.path.normpath(RESULT)}")
 

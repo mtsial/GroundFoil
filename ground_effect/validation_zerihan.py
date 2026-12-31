@@ -32,6 +32,7 @@ Prints four tables and writes to results/:
     validation_zerihan.png     downforce and separation point against the ride height
     validation_zerihan_cp.png  our surface pressures; table points against smoothed shape
 """
+import csv
 import glob
 import os
 import sys
@@ -162,6 +163,31 @@ def load_runs(folder):
     return rows
 
 
+
+TABLE = os.path.join(OUT, "validation_zerihan.csv")  # the runs' results, without the wing's shape (not public)
+
+
+def save_table(rows, path=TABLE):
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["mesh", "h_over_c", "cells", "converged", "nutilda_clipped", "cl_range", "downforce",
+                    "downforce_at_tappings", "separation_x"])
+        for (mesh, h), r in rows.items():
+            w.writerow([mesh, "free" if h is None else h, r["cells"], int(r["converged"]), int(r["clipping"]),
+                        f"{r['cl_range']:.6g}", f"{r['force']:.7g}", f"{r['taps']:.7g}",
+                        "" if np.isnan(r["sep"]) else f"{r['sep']:.6g}"])
+
+
+def load_table(path=TABLE):
+    """The runs as load_runs gives them, from the table: enough for mesh_study and the paper's figure."""
+    with open(path, newline="") as f:
+        return {(r["mesh"], None if r["h_over_c"] == "free" else float(r["h_over_c"])):
+                dict(force=float(r["downforce"]), taps=float(r["downforce_at_tappings"]),
+                     sep=float(r["separation_x"] or "nan"), converged=r["converged"] == "1",
+                     clipping=r["nutilda_clipped"] == "1", cl_range=float(r["cl_range"]), cells=int(r["cells"]))
+                for r in csv.DictReader(f)}
+
+
 def mesh_study(rows, h):
     """GCI of the downforce at height h from the three meshes, or None.
     A run that failed the convergence test still counts if its Cl varies by less than a
@@ -200,6 +226,7 @@ def main():
     rows = load_runs(RUNS)
     if not any(m == "fine" for m, _ in rows):
         sys.exit(f"no runs found in {RUNS}: run validation_zerihan.sh in the container first")
+    save_table(rows)
     raw = load_runs(RAW) if os.path.isdir(RAW) else {}
     oil = dict(OIL_FLOW)
     studies = {h: mesh_study(rows, h) for h in HEIGHTS}

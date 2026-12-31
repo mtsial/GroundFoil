@@ -26,6 +26,7 @@ dataset, and the training on Kaggle.
 - [Classical regressions](#classical-regressions)
 - [Pre-trained models](#pre-trained-models)
 - [The published data (Zenodo)](#the-published-data-zenodo)
+- [The paper's numbers, figures and tables](#the-papers-numbers-figures-and-tables)
 - [Predictions for any wing, and pictures of the flow](#predictions-for-any-wing-and-pictures-of-the-flow)
 - [Notes](#notes)
 
@@ -571,7 +572,10 @@ sha256sum -c SHA256SUMS.txt
 .venv\Scripts\python.exe -m zipfile -e sweep_peaks.zip ground_effect\data
 .venv\Scripts\python.exe -m zipfile -e sweep_goe775_check.zip ground_effect\data
 .venv\Scripts\python.exe -m zipfile -e ride_height_map.zip ground_effect\data
+.venv\Scripts\python.exe -m zipfile -e groundfoil_paper_files.zip ground_effect\data
 ```
+Keep this order. The last file comes with version 1.2, published with the paper.
+
 The airfoil files are not on Zenodo, as the UIUC database states no terms for
 passing them on: make them as in [Airfoil smoothing](#airfoil-smoothing-on-windows),
 then check them against the list from Zenodo (in Git Bash, in the folder
@@ -582,6 +586,17 @@ sha256sum -c ../airfoil_checksums.txt
 The commands after the final run (above) and those below then work as they
 are, without the Tyrrell 026 wing: its coordinates and its sweep are not
 public, so leave out `data\sweep_tyrrell026` and the commands that need it.
+
+## The paper's numbers, figures and tables
+
+With the published data and the airfoil files in place (above):
+```powershell
+cd ground_effect
+..\.venv\Scripts\python.exe check_results.py    # checks the main numbers (half a minute)
+..\.venv\Scripts\python.exe paper_figures.py    # into data\paper_figures (a minute)
+..\.venv\Scripts\python.exe paper_tables.py
+```
+The LES data are not public, so the validation figure lacks the LES points.
 
 ## Predictions for any wing, and pictures of the flow
 
@@ -619,9 +634,11 @@ and 90th percentile) and for any other sample:
 ## Notes
 
 The Windows scripts (training, `make_tyrrell026.py` and the airfoil scripts)
-run in a local Python environment, `.venv`: Python 3.14 with numpy 2.5,
-scipy 1.18, matplotlib 3.11 and PyTorch 2.15 (CPU), and for step 19
-scikit-learn 1.9 (`.venv\Scripts\python.exe -m pip install scikit-learn`).
+run in a local Python environment, `.venv` (Python 3.14, CPU only):
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
 Runs that do not converge (Cl not steady, even after continuing while it
 settled) are saved in `not_converged/` inside the output folder, not with the

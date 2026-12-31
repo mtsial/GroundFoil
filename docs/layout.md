@@ -15,6 +15,7 @@ CITATION.cff                how to cite this repository (GitHub's "Cite this rep
 LICENSE                     Apache License 2.0
 docs/                       one page per step (01-reproduction.md to 20-pretrained-models.md), results.md (all results), layout.md (this page), howto.md, glossary.md, references.md
 Dockerfile                  OpenFOAM v2606 + gmsh + Python environment
+requirements.txt            Python packages
 patches/openfoam-v2606.patch  fixes to the original code for OpenFOAM v2606
 scripts/view_sample.py      plots all six channels of a training sample (--unet: with the final U-Net's inputs)
 scripts/plot_learning_curve.py  plots training/validation loss
@@ -70,6 +71,9 @@ ground_effect/foundation_baselines.py  two pre-trained networks for tables, TabP
 ground_effect/surface_data.py     the pressure and friction along the wing at fixed points, on the mesh's own faces; Cl, Cd, Cm from them
 ground_effect/surface_model.py    a small network for the pressure and the friction along the wing (step 15)
 ground_effect/surface_report.py   pressure and friction along the wing: CFD against the surface model
+ground_effect/paper_figures.py    the paper's figures
+ground_effect/paper_tables.py     the paper's tables
+ground_effect/check_results.py    checks the paper's main numbers
 results/                    figures and tables of the results
 Deep-Flow-Prediction/       the original code, which you clone here (see the README's Quick start); not part of this repo
 ```
