@@ -48,7 +48,7 @@ and 50 m/s. That is 22 sweeps, 264 runs, of which 242 converged (5 hours on
 the laptop, 4 runs at a time). `ride_height_map.py` compares them, with the
 NACA 4412 and Tyrrell 026 sweeps, with the network at the same ride heights,
 finding the peak in the same way for both. The commands are in
-[How to run it](howto.md#where-the-downforce-peaks).
+[Every command](commands.md#where-the-downforce-peaks).
 
 ## The check against the simulations
 

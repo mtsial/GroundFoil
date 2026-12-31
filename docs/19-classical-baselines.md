@@ -38,7 +38,7 @@ setting, C, which stops at 3,000: there one fit already takes minutes with
 3,088 samples, and over 20 minutes at C = 10,000. About 2.5 hours on the
 laptop in all, nearly all of it the two searches of the support vector
 regression with all the samples. The commands are in
-[How to run it](howto.md#classical-regressions).
+[Every command](commands.md#classical-regressions).
 
 ## Test samples
 
@@ -144,7 +144,7 @@ the downforce network on average, has a few larger misses.
 These models came after the Zenodo record was published, so they are not
 in it; the script trains them again and scores the record's models (the
 Gaussian process needs its fit, `gp.json`, made as in
-[How to run it](howto.md#the-gaussian-process-on-the-sweeps)).
+[Every command](commands.md#the-gaussian-process-on-the-sweeps)).
 
 ---
 

@@ -15,7 +15,7 @@ average, but not by a margin we can be sure of.
 **The test.** The same inputs, samples and scores as in
 [step 19](19-classical-baselines.md). Nothing is trained: for every prediction
 the two models read the training samples together with the new inputs. The
-command is in [How to run it](howto.md#pre-trained-models).
+command is in [Every command](commands.md#pre-trained-models).
 
 | Error on the 102 test samples | Downforce | Drag |
 |---|---|---|

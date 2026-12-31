@@ -38,7 +38,7 @@ and from the free-air model of Run 3, with 2 seeds and the wall weighting of
 step 9 (11 times within 2 cells of the wing). The 24 runs of 80,000
 iterations took about 4.5 hours on Kaggle's two Tesla T4 GPUs. Two more runs
 with the plain loss, for the comparison below, took about 25 minutes (see
-[How to run it](howto.md)).
+[Every command](commands.md)).
 
 ![Learning curve with all the data: field error, pressure next to the wing and downforce error](../results/ground_learning_curve_all.png)
 

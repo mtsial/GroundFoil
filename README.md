@@ -36,8 +36,8 @@ On 28 airfoils the networks have not seen, compared with OpenFOAM:
 - **Not covered:** 12.3% of the runs, mostly close to the ground, found no steady
   solution. They are left out.
 
-[All results](docs/results.md) ·
-[Check the main numbers yourself](docs/howto.md#the-papers-numbers-figures-and-tables), in half a minute
+More: [all results](docs/results.md) and
+[how to reproduce them](docs/howto.md#reproduce-the-papers-numbers).
 
 ## Workflow
 
@@ -52,7 +52,7 @@ On 28 airfoils the networks have not seen, compared with OpenFOAM:
 | 18 | where the downforce peaks |
 | 19–20 | other models, for comparison |
 
-Also: [every command](docs/howto.md), [every file](docs/layout.md) and a
+Also: [every command](docs/commands.md), [every file](docs/layout.md) and a
 [glossary](docs/glossary.md).
 
 ## Quick start
@@ -70,7 +70,7 @@ cd /work/ground_effect
 python3 groundGen.py --airfoil naca23012.dat --alpha 4 --h 0.2 --U 30
 ```
 To predict without a simulation, see
-[predictions for any wing](docs/howto.md#predictions-for-any-wing-and-pictures-of-the-flow).
+[predictions for any wing](docs/howto.md#predict-any-wing).
 
 ## Data
 

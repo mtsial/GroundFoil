@@ -171,7 +171,7 @@ test files:
 
 **Decision:** the dataset uses the smoothed files (1,462 airfoils, written to
 `data/airfoil_database_smooth` by `smooth_airfoils.py`; see
-[How to run it](howto.md)): `groundGen.py --airfoil-dir
+[Every command](commands.md)): `groundGen.py --airfoil-dir
 /work/data/airfoil_database_smooth`. The default stays the original folder, so
 that all earlier runs can be repeated. The Tyrrell 026 wing keeps its
 arc-length smoothing, which was validated; for that table the √x curve differs

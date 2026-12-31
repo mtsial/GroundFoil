@@ -22,7 +22,7 @@ settings are those chosen for the downforce in [step 16](16-final-models.md),
 not tuned again for the drag. Only the target changes, to OpenFOAM's Cd
 (`baseline_cl.py --target cd`). The same 6,177 training and 709 validation
 samples as in step 16; 2 seeds, about 2.5 minutes each on the laptop's CPU.
-The commands are in [How to run it](howto.md#the-drag-alone).
+The commands are in [Every command](commands.md#the-drag-alone).
 
 ## Test samples
 
@@ -84,7 +84,7 @@ model stays the model for the moment, for where the flow separates and for
 the pressure along the wing; the U-Net for the whole flow.
 
 The drag network is on Zenodo since version 1.1 of the dataset
-(`groundfoil_drag_models.zip`, see [How to run it](howto.md#the-published-data-zenodo));
+(`groundfoil_drag_models.zip`, see [How to run it](howto.md#get-the-data-and-the-networks));
 the commands above train it again in a few minutes.
 
 ---

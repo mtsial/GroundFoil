@@ -48,7 +48,7 @@ each from random weights and from the free-air model of Run 3 (transfer
 learning), with 2 seeds, and tested them all on the 102 test samples, whose
 28 airfoils are not in the training data (`learning_curve.py`). The 16 runs
 of 80,000 iterations took about 3 hours on Kaggle's two Tesla T4 GPUs (see
-[How to run it](howto.md)).
+[Every command](commands.md)).
 
 ![Learning curve in ground effect](../results/ground_learning_curve.png)
 

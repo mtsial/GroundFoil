@@ -27,7 +27,7 @@ training and 709 for validation (the same 10%, chosen by the file name, as
 before). The test samples are those of [step 7](07-dataset.md): 102 samples
 of 28 airfoils.
 
-**The runs** (one Kaggle notebook; the commands are in [How to run it](howto.md)):
+**The runs** (one Kaggle notebook; the commands are in [Every command](commands.md)):
 - the U-Net of [step 13](13-distance-input.md) (the distance input, random
   starting weights, the loss weighted next to the wing), with all the
   training samples and with 1/2 to 1/64 of them, 2 seeds each; and once
@@ -141,7 +141,7 @@ difference over the ride heights (tables:
 | Network of step 14 | 0.24% (0.75%) | 0.19% (0.39%) | 1.2% (1.8%) | 0.36% (0.72%) |
 | Surface model | 0.15% (0.30%) | 0.27% (0.51%) | 2.0% (2.8%) | 0.38% (0.84%) |
 | Surface model: drag | 2.3% | 4.0% | 2.8% | 4.7% |
-| Gaussian process ([how](howto.md#the-gaussian-process-on-the-sweeps)) | – | 0.29% (1.0%) | – | 1.1% (1.7%) |
+| Gaussian process ([how](commands.md#the-gaussian-process-on-the-sweeps)) | – | 0.29% (1.0%) | – | 1.1% (1.7%) |
 
 - **The small models are now close on both wings:** within 0.9% of
   OpenFOAM's force at every height. They gained the most on the F1 wing:
@@ -202,7 +202,7 @@ says how sure it is. More data would still help the U-Net; longer training
 would not.
 
 The samples, the trained models and the NACA 4412 sweep are on Zenodo:
-https://doi.org/10.5281/zenodo.24424328 ([how to use them](howto.md#the-published-data-zenodo)).
+https://doi.org/10.5281/zenodo.24424328 ([how to use them](howto.md#get-the-data-and-the-networks)).
 **Next:** [a network for the drag alone](17-drag-model.md).
 
 ---

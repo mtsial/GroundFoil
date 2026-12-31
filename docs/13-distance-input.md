@@ -54,7 +54,7 @@ The mask stays the third input. The distance takes 34 ms per sample to build
 **The test.** As in step 10: all 3,096 training samples, the wall weighting,
 80,000 iterations, 2 seeds, from random weights and from the free-air model.
 Only the input differs. The 4 runs took under an hour on Kaggle's two T4
-GPUs (see [How to run it](howto.md)).
+GPUs (see [Every command](commands.md)).
 
 ## Test samples
 

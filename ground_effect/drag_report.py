@@ -13,7 +13,7 @@ Both folders hold s0, s1, ... with errors_test.csv and errors_val.csv, and sweep
 n, openfoam (Cd, sweeps only), network, network_min, network_max, surface, surface_min,
 surface_max (errors in %, or Cd on the sweeps with the range of the seeds).
 
-From the ground_effect folder (see docs/howto.md, "The drag alone"):
+From the ground_effect folder (see docs/commands.md, "The drag alone"):
     ..\\.venv\\Scripts\\python.exe drag_report.py --drag data\\unet\\final\\baseline_cd --surface data\\unet\\final\\surface_model --csv ..\\results\\drag_model_final.csv
 """
 import argparse
